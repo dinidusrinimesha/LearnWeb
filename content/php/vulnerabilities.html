@@ -1,0 +1,268 @@
+<div class="rounded-3 p-3 border border-2 bg-white">
+    <h3 class="text-center text-secondary fw-bold">PHP Vulnerabilities</h3>
+
+    <h4 class="my-4">💠 Results of application security breaches</h4>
+    <ul class="text-secondary">
+        <li>Sensitive data of both company and customer is exposed.</li>
+        <li>Loss of trust by the customers.</li>
+        <li>Direct financial loss due to fraudulent transactions etc.</li>
+        <li>High cost of recovering the data, software and even hardware.</li>
+        <li>Interruption of business.</li>
+    </ul>
+
+    <h4 class="my-4">💠 PHP Attacks (Vulnerabilities) </h4>
+    <ul class="text-secondary">
+        <li>Cross-site scripting (XSS)</li>
+        <li>Data Spoofing</li>
+        <li>Invalid Data</li>
+        <li>Unauthorized file access</li>
+    </ul>
+
+    <h4 class="my-4">💠 Exploring PHP Vulnerabilities</h4>
+    <div class="container accordion" id="vulnerabilitiesAccordion">
+        <!-- XSS -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-controls="collapseOne">
+                    Cross-site scripting (XSS)
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#vulnerabilitiesAccordion">
+                <div class="accordion-body">
+                    <strong>Definition: </strong>
+                    <ul>
+                        <li>
+                            XSS is a major vulnarability where attackers <mark>embed malicious JavaScript</mark> inside input fields. When the webiste displays that input, the script is executed inside the victim's browser.
+                        </li>
+                    </ul>
+
+                    <strong>How it Works: </strong>
+                    <ul>
+                        <li>Attacker submits JavaScript cod through normal inputs or fields.</li>
+                        <li>The application outputs the data without sanitizing.</li>
+                        <li>Browser receives and runs the attacker's script automatically.</li>
+                        <li>Script maybe embedded directly or loaded from an external server</li>
+                    </ul>
+
+                    <strong>Why it's dangerous: </strong>
+                    <ul>
+                        <li>Browser runs the attacker's JavaScript as if it came from the website.</li>
+                        <li>Can steal cookies, session data, redirect users, or perform unauthorized actions.</li>
+                        <li>Modern browsers like Chrome/Safari may warn but cannot always stop it.</li>
+                    </ul>
+
+                    <strong>Why it's called "Cross-Site": </strong>
+                    <ul>
+                        <li>
+                            JavaScript can be loaded from <mark>other malicious servers</mark> using the <mark><code>src</code></mark> attribute.
+                        </li>
+                    </ul>
+
+                    <strong>Types of XSS: </strong>
+                    <ol>
+                        <strong><li>Reflected XSS</li></strong>
+                        <ul>
+                            <li>Malicious script appears in a <mark>link</mark></li>
+                            <li>Victim must <mark>click</mark> the link</li>
+                        </ul>
+                        <strong><li>Persistent (Stored) XSS</li></strong>
+                        <ul>
+                            <li>Script is stored permanently in the website (ex: blog post comment)</li>
+                            <li>Runs <mark>automatically</mark> whenever the page loads.</li>
+                            <li>More dangerous - Requires <mark>no action</mark> from victims.</li>
+                        </ul>
+                    </ol>
+
+                    <div class="border-start border-4 border-success p-3 bg-success bg-opacity-10 rounded">
+                        <strong>Summary: </strong>
+                        <ul>
+                            <li>Injects JavaScript into website &#8594 runs in victim's browser.</li>
+                            <li>Reflected: Needs Click</li>
+                            <li>Persistent: Auto Run</li>
+                            <li>Script can be externally loaded &#8594 "cross site"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Spoofing -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-controls="collapseTwo">
+                    Data Spoofing
+                </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#vulnerabilitiesAccordion">
+                <div class="accordion-body">
+                    <strong>Definition: </strong>
+                    <ul>
+                        <li>
+                        Data Spoofing is when an attacker <mark>inserts fraudulent data</mark> into a PHP application by manipulating variables the application assumes are safe.
+                        </li>
+                    </ul>
+
+                    <strong>Cause: </strong>
+                    <ul>
+                        <li>
+                            Mainly caused by the outdated PHP setting <mark><code>register_globals</code></mark>.
+                        </li>
+                    </ul>
+
+                    <strong>How <code>register_globals</code> Causes Vulnerability: </strong>
+                    <ul>
+                        <li>Automatically converts data from <mark>GET/POST</mark> into PHP variables.</li>
+                        <li>Developers mistakenly trust automatically created variables</li>
+                    </ul>
+
+                    <strong>Real Attack Example: </strong>
+                    <ul>
+                        <li>
+                            An attacker trying to access like this, <code>http://host.com/index.php?admin=1</code>
+                        </li>
+                        <li>If <code>register_global</code> is enabled, PHP creates <code>$admin = 1</code></li>
+                        <li>The attacker becomes an administrator <mark>without logging in.</mark></li>
+                    </ul>
+
+                    <strong>Prevention: </strong>
+                    <ul>
+                        <li>Never enable <code>register_global</code></li>
+                        <li>Always access input through <code>$_GET[], $_POST, $_SESSION[].</code></li>
+                    </ul>
+
+                    <div class="border-start border-4 border-success p-3 bg-success bg-opacity-10 rounded">
+                        <strong>Summary: </strong>
+                        <ul>
+                            <li>Caused by <code>register_global</code></li>
+                            <li>Attackers forge variables via URL</li>
+                            <li>Disable <code>register_global</code> and use <code>$_GET, $_POST</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invalid Data -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-controls="collapseThree">
+                Invalid Data
+            </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#vulnerabilitiesAccordion">
+                <div class="accordion-body">
+                    <strong>Definition: </strong>
+                    <ul>
+                        <li>Invalid data refers to any input that does not match the expected type/format. It can be accidental or intentionally harmful.</li>
+                    </ul>
+
+                    <strong>Two Reasons Invalid Data Occurs: </strong>
+                    <ol>
+                        <li>Human Error</li>
+                        <ul>
+                            <li>ex: Entering ZIP code into city field.</li>
+                        </ul>
+                        <li>Intentional Malicious Input</li>
+                        <ul>
+                            <li>Attackers intentionally insert harmfult data (fake emails, harmful values, SQL injections)</li>
+                        </ul>
+                    </ol>
+                    
+                    <strong>Prevention: </strong>
+                    <ol>
+                        <li>Client-side Data Validation</li>
+                        <ul>
+                            <li>User <mark>JavaScript, HTML, and CSS styling</mark>.</li>
+                            <li>Checks data <mark>before submission</mark>.</li>
+                            <li>Cannot rely on client-side validation for security.</li>
+                        </ul>
+
+                        <li>Server-side Data Validation (PHP)</li>
+                        <ul>
+                            <li>Done <mark>after submission</mark> in PHP.</li>
+                            <li>More secure and cannot be bypassed.</li>
+                        </ul>
+                    </ol>
+                    <div class="border-start border-4 border-success p-3 bg-success bg-opacity-10 rounded">
+                        <strong>Summary: </strong>
+                        <ul>
+                            <li>Comes from human error or attacker input</li>
+                            <li>Must validate on both client and server</li>
+                            <li>Server-side is essential for security</li>
+                            <li>Use clean-data array</li>
+                        </ul>
+                    </div>
+
+                    <!-- SQL Injections -->
+                    <div class="p-3 rounded mt-4 shadow">
+                        <h5>SQL Injection (SQLi): </h5>
+                        <strong>Definition</strong>
+                        <ul>
+                            <li>SQL Injection occurs when attackers insert <mark>SQL commands</mark> into input fields, hoping the server will run them on the database.</li>
+                        </ul>
+
+                        <strong>How it workds: </strong>
+                        <ul>
+                            <li>Attacker inputs SQL code into a form field.</li>
+                            <li>If the application fails to validate data, the SQL is passed directly to the DB.</li>
+                            <li>Attackers commonly use a <mark>semicolon(;)</mark> to inject a second SQL statement.</li>
+                        </ul>
+
+                        <strong>Prevention</strong>
+                        <ul>
+                            <li>Validate all inputs for dangerous characters.</li>
+                            <li>Reject or escape semicolen <mark>;</mark>.</li>
+                            <li>Use prepared statements and sanitize inputs.</li>
+                        </ul>
+
+                        <div class="border-start border-4 border-success p-3 bg-success bg-opacity-10 rounded">
+                            <strong>Summary: </strong>
+                            <ul>
+                                <li>Attacker injects SQL commands into form data.</li>
+                                <li>Dangerous: can delete/modify database.</li>
+                                <li>Delete semicolons and validate all inputs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Unauthorized file access -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-controls="collapseFour">
+                    Unauthorized File Access
+                </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#vulnerabilitiesAccordion">
+                <div class="accordion-body">
+                    <strong>Definition: </strong>
+                    <ul>
+                        <li>Unauthorized file access happens when attackers gain access to PHP source file containing sensitive information(database credentials, adminlogic)</li>
+                    </ul>
+
+                    <strong>Why it's dangerous: </strong>
+                    <ul>
+                        <li>Attackers can read raw PHP code if they break into server's <mark>DocumentRoot</mark></li>
+                    </ul>
+
+                    <strong>Prevention: </strong>
+                    <ul>
+                        <li>Store PHP code outside the DocumentRoot</li>
+                        <li>Keep only small <code>index.php</code> in the public folder.</li>
+                        <li>Use <code>include()</code> to load PHP files stored in a private directory.</li>
+                    </ul>
+
+                    <div class="border-start border-4 border-success p-3 bg-success bg-opacity-10 rounded">
+                        <strong>Summary: </strong>
+                        <ul>
+                            <li>Unauthorized file access is a Vulnerability where attackers obtain sensitive PHP source file. To mitigate this, developers should store PHP logic in include files outside the web-accessible DocumentRoot and use <code>include()</code> to load them. This reduces the risk of exposing critical code if the server is compromised.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
